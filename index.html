@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashtree Ventures Media</title>
+  <style>
+    :root {
+      /* Ash Tree Ventures Brand Palette (Metallic Gold, Charcoal Black & Warm Ivory) */
+      --bg-body: #FAF8F3;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F3EFE4;
+      --text-main: #111111;
+      --text-muted: #5C5549;
+      --border: #E2D9C5;
+      --primary: #B8861B;
+      --primary-hover: #946A11;
+      --primary-light: #FBF6E8;
+      --primary-border: #E5CE94;
+      --gold-bright: #E5B94C;
+      --gold-deep: #7A540D;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --high: #991B1B;
+      --high-bg: #FEE2E2;
+      --medium: #9A6700;
+      --medium-bg: #FEF3C7;
+      --low: #166534;
+      --low-bg: #DCFCE7;
+      --radius: 8px;
+      --shadow: 0 2px 8px rgba(17, 17, 17, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ================= ASH TREE VENTURES SVG LOGO ================= */
+    .brand-logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ================= GREEN DOT ACCESS BUTTON ================= */
+    .admin-dot-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: #10b981;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(17, 17, 17, 0.25);
+      cursor: pointer;
+      z-index: 1000;
+      padding: 0;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .admin-dot-btn:hover {
+      transform: scale(1.25);
+      background-color: #059669;
+    }
+
+    /* ================= CONSUMER BLOG VIEW ================= */
+    .blog-header {
+      text-align: center;
+      padding: 36px 20px 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .blog-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .blog-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+    }
+
+    .blog-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .blog-filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .blog-filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .blog-filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .blog-filter-btn.active {
+      background: var(--text-main);
+      color: var(--gold-bright);
+      border-color: var(--text-main);
+    }
+
+    .blog-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blog-sort-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .blog-sort-group select {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .blog-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .blog-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(184, 134, 27, 0.14);
+      border-color: var(--primary);
+    }
+
+    /* Business Flag Badge */
+    .business-flag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--gold-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+
+    .blog-card-headline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-top: 10px;
+    }
+
+    .blog-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--bg-muted);
+      padding-top: 10px;
+    }
+
+    .read-more-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Full Blog Post Reader */
+    .blog-reader {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .btn-back {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    .btn-back:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--gold-deep);
+    }
+
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .reader-title {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .reader-body {
+      font-size: 1.05rem;
+      color: #26221B;
+      white-space: pre-line;
+      margin-bottom: 28px;
+    }
+
+    .reader-milestones {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+
+    .reader-milestones h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+      margin-bottom: 12px;
+    }
+
+    .reader-milestones ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reader-milestones li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    .login-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 48px);
+    }
+
+    .login-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.09);
+      padding: 32px;
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-logo-center {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .login-card p.subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: -6px;
+    }
+
+    .login-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* ================= BUSINESS MANAGER (ADMIN) ================= */
+    header.admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .admin-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand-divider {
+      width: 1px;
+      height: 44px;
+      background: var(--border);
+    }
+
+    header.admin-header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      padding: 7px 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--gold-deep);
+    }
+
+    .btn-logout {
+      padding: 7px 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Dashboard Metrics */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-card span.label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-card span.value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-card.overdue span.value { color: var(--danger); }
+    .stat-card.completed span.value { color: var(--low); }
+    .stat-card.high-prio span.value { color: var(--primary); }
+
+    /* Business Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--bg-muted);
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab:hover {
+      background: var(--primary-light);
+      color: var(--gold-deep);
+    }
+
+    .tab.active {
+      background: var(--text-main);
+      color: var(--gold-bright);
+    }
+
+    .tab-actions {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 4px;
+    }
+
+    .tab-icon-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      opacity: 0.8;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .tab-icon-btn:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-add-tab {
+      padding: 8px 14px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--primary);
+      border-radius: var(--radius);
+      color: var(--gold-deep);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add-tab:hover {
+      background: var(--primary-light);
+    }
+
+    /* Task Creation Form */
+    .task-form {
+      background: var(--bg-surface);
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: end;
+    }
+
+    .task-form .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .task-form.disabled {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .task-form {
+        grid-template-columns: 1fr;
+      }
+      .admin-brand-divider {
+        display: none;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    textarea,
+    select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #fff;
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      height: 40px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Task Grid */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Task Card */
+    .task-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.2s;
+    }
+
+    .task-card.is-completed {
+      opacity: 0.72;
+      background: #F7F5EE;
+    }
+
+    .task-card.is-overdue {
+      border-left: 4px solid var(--danger);
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-title-row input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      word-break: break-word;
+    }
+
+    .task-card.is-completed .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-desc-preview {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .btn-delete-task {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .btn-delete-task:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Badges */
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .badge-High { background: var(--high-bg); color: var(--high); }
+    .badge-Medium { background: var(--medium-bg); color: var(--medium); }
+    .badge-Low { background: var(--low-bg); color: var(--low); }
+    .badge-Status-Done { background: var(--low-bg); color: var(--low); }
+    .badge-Status-Active { background: var(--primary-light); color: var(--gold-deep); }
+
+    .due-date {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .due-date.overdue-text {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    /* Subtasks */
+    .subtasks-section {
+      border-top: 1px solid var(--bg-muted);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subtask-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subtask-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      padding: 4px 6px;
+      border-radius: 4px;
+      background: var(--bg-body);
+    }
+
+    .subtask-item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .subtask-item input[type="checkbox"] {
+      accent-color: var(--primary);
+    }
+
+    .subtask-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .subtask-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .subtask-del:hover {
+      color: var(--danger);
+    }
+
+    .subtask-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .subtask-form input {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    .subtask-form button {
+      padding: 6px 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .subtask-form button:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--gold-deep);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Accurate Vector Recreation of Ash Tree Ventures Logo (Golden Dancer Tree + Swash Wordmark) -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Metallic Gold Gradient matching the logo -->
+      <linearGradient id="ashtree-gold-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#9A7218" />
+        <stop offset="30%" stop-color="#E7BA46" />
+        <stop offset="55%" stop-color="#F6D574" />
+        <stop offset="80%" stop-color="#B8871C" />
+        <stop offset="100%" stop-color="#76510B" />
+      </linearGradient>
+
+      <linearGradient id="ashtree-ground-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9A7218" />
+        <stop offset="50%" stop-color="#E5B94C" />
+        <stop offset="100%" stop-color="#9A7218" />
+      </linearGradient>
+
+      <g id="ashtree-logo-graphic">
+        <!-- Golden Tree Canopy of Pointed Leaves + Dancing Figure Trunk -->
+        <g fill="url(#ashtree-gold-grad)">
+          <!-- Outer & Inner Crown Leaves radiating around the dancer -->
+          <!-- Top Crown -->
+          <path d="M180 18 C173 27, 173 38, 180 46 C187 38, 187 27, 180 18 Z" />
+          <path d="M161 23 C156 32, 158 43, 166 50 C171 41, 169 30, 161 23 Z" />
+          <path d="M199 23 C191 30, 189 41, 194 50 C202 43, 204 32, 199 23 Z" />
+
+          <!-- Upper-Mid Crown -->
+          <path d="M142 33 C139 43, 143 53, 152 59 C155 49, 151 39, 142 33 Z" />
+          <path d="M218 33 C209 39, 205 49, 208 59 C217 53, 221 43, 218 33 Z" />
+          <path d="M126 49 C125 59, 132 68, 142 71 C143 61, 136 52, 126 49 Z" />
+          <path d="M234 49 C224 52, 217 61, 218 71 C228 68, 235 59, 234 49 Z" />
+
+          <!-- Inner Upper Leaves framing raised arm -->
+          <path d="M159 48 C154 57, 156 67, 164 73 C169 64, 167 54, 159 48 Z" />
+          <path d="M195 47 C187 53, 184 63, 189 72 C197 66, 200 56, 195 47 Z" />
+          <path d="M210 61 C200 65, 195 74, 198 83 C208 79, 213 70, 210 61 Z" />
+
+          <!-- Side Outer Leaves -->
+          <path d="M116 69 C118 79, 127 86, 137 87 C135 77, 126 70, 116 69 Z" />
+          <path d="M244 69 C234 70, 225 77, 223 87 C233 86, 242 79, 244 69 Z" />
+          <path d="M113 91 C118 100, 128 104, 138 102 C133 93, 123 89, 113 91 Z" />
+          <path d="M247 91 C237 89, 227 93, 222 102 C232 104, 242 100, 247 91 Z" />
+
+          <!-- Inner Mid Leaves around outstretched arms & head -->
+          <path d="M142 69 C139 78, 143 87, 152 92 C155 83, 151 74, 142 69 Z" />
+          <path d="M225 81 C215 82, 208 89, 207 98 C217 97, 224 90, 225 81 Z" />
+          <path d="M135 91 C136 100, 144 107, 153 108 C152 99, 144 92, 135 91 Z" />
+
+          <!-- Lower Canopy Leaves flanking the dancer's body & arabesque leg -->
+          <path d="M123 111 C130 118, 141 119, 149 114 C142 107, 131 106, 123 111 Z" />
+          <path d="M239 111 C231 106, 220 107, 213 114 C221 119, 232 118, 239 111 Z" />
+          <path d="M139 124 C146 131, 156 131, 163 125 C156 118, 146 118, 139 124 Z" />
+          <path d="M224 126 C217 119, 206 119, 199 125 C206 132, 217 132, 224 126 Z" />
+          <path d="M153 137 C157 146, 166 151, 174 148 C170 139, 161 134, 153 137 Z" />
+          <path d="M209 138 C201 135, 193 140, 190 149 C198 152, 206 147, 209 138 Z" />
+
+          <!-- Dancing Woman Silhouette forming the Trunk -->
+          <!-- Head -->
+          <circle cx="183" cy="83" r="6.5" />
+          <!-- Hair bun -->
+          <circle cx="189" cy="79" r="3" />
+          <!-- Raised Left Arm reaching upward into crown + Outstretched Right Arm + Torso + Flowing Dress + Arabesque Leg + Standing Pointe Leg -->
+          <path d="
+            M178 48
+            C177 56, 173 68, 174 79
+            C170 84, 163 82, 155 76
+            C151 73, 148 73, 147 75
+            C152 80, 161 87, 171 89
+            C168 97, 167 107, 171 117
+            C174 125, 175 135, 174 146
+            C173 155, 176 165, 180 176
+            C181 179, 183 179, 184 176
+            C185 164, 185 152, 184 141
+            C188 145, 191 148, 192 152
+            C193 145, 191 137, 187 131
+            C191 133, 195 135, 198 137
+            C196 130, 191 124, 186 120
+            C195 116, 206 106, 212 92
+            C214 87, 214 82, 212 80
+            C209 84, 206 91, 201 97
+            C196 103, 189 106, 183 105
+            C182 99, 183 94, 185 90
+            C180 88, 178 83, 179 77
+            C179 67, 181 57, 181 48
+            Z
+          " />
+        </g>
+
+        <!-- Curved Golden Ground Arc beneath dancer -->
+        <path d="M135 186 Q180 175 225 186 Q180 180 135 186 Z" fill="url(#ashtree-ground-grad)" />
+
+        <!-- "Ash Tree" Classic High-Contrast Serif Wordmark -->
+        <text
+          x="180"
+          y="236"
+          text-anchor="middle"
+          font-family="'Didot', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif"
+          font-size="48"
+          font-weight="700"
+          letter-spacing="0.5"
+          fill="#0D0D0D"
+        >Ash Tree</text>
+
+        <!-- Decorative Swash Loop from the 'A' sweeping under "Ash" -->
+        <path
+          d="M90 218 C64 214, 52 246, 84 256 C114 265, 144 240, 178 260 C150 250, 118 270, 82 260 C46 250, 58 209, 92 216 Z"
+          fill="#0D0D0D"
+        />
+
+        <!-- "VENTURES" Clean Sans-Serif Subtitle -->
+        <text
+          x="244"
+          y="259"
+          text-anchor="middle"
+          font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="16.5"
+          font-weight="500"
+          letter-spacing="4.2"
+          fill="#0D0D0D"
+        >VENTURES</text>
+
+        <!-- "SOULSOME STORIES" Spaced Tagline -->
+        <text
+          x="180"
+          y="286"
+          text-anchor="middle"
+          font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+          font-size="10.5"
+          font-weight="400"
+          letter-spacing="4.8"
+          fill="#222222"
+        >SOULSOME STORIES</text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Green Dot Button to Enter Task Creator / Business Manager -->
+  <button
+    type="button"
+    class="admin-dot-btn"
+    id="adminDotBtn"
+    title="Ashtree Ventures Media - Manager Access"
+    aria-label="Ashtree Ventures Media - Manager Access"
+  ></button>
+
+  <!-- ================= 1. CONSUMER BLOG VIEW (DEFAULT) ================= -->
+  <div class="container" id="blogView">
+    <div class="blog-header">
+      <div class="brand-logo-wrap">
+        <svg viewBox="48 12 264 282" width="230" height="245" role="img" aria-label="Ash Tree Ventures - Soulsome Stories">
+          <use href="#ashtree-logo-graphic" />
+        </svg>
+      </div>
+      <h1>Ashtree Ventures Media</h1>
+      <p>Latest initiatives, milestones, and announcements across our businesses</p>
+    </div>
+
+    <!-- Blog Feed (Headlines List) -->
+    <div id="blogFeedSection">
+      <div class="blog-controls-bar" id="blogControlsBar">
+        <div class="blog-filter-pills" id="blogFilterBar"></div>
+        <div class="blog-sort-group" id="blogSortGroup">
+          <label for="blogSortSelect">Sort by:</label>
+          <select id="blogSortSelect">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="business-asc">Business (A &rarr; Z)</option>
+            <option value="business-desc">Business (Z &rarr; A)</option>
+          </select>
+        </div>
+      </div>
+      <div class="blog-list" id="blogList"></div>
+    </div>
+
+    <!-- Single Blog Post Reader -->
+    <article class="blog-reader hidden" id="blogReaderSection">
+      <button type="button" class="btn-back" id="backToBlogBtn">&larr; Back to All Posts</button>
+      <div class="reader-meta" id="readerMeta"></div>
+      <h1 class="reader-title" id="readerTitle"></h1>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-milestones hidden" id="readerMilestones">
+        <h3>Key Action Items &amp; Progress</h3>
+        <ul id="readerMilestonesList"></ul>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= 2. ADMIN LOGIN VIEW ================= -->
+  <div class="login-wrapper hidden" id="loginView">
+    <form class="login-card" id="loginForm">
+      <div class="login-logo-center">
+        <svg viewBox="48 12 264 282" width="200" height="214" role="img" aria-label="Ash Tree Ventures - Soulsome Stories">
+          <use href="#ashtree-logo-graphic" />
+        </svg>
+      </div>
+      <p class="subtitle">Sign in to Ashtree Ventures Media</p>
+      <div class="login-error hidden" id="loginError">Invalid username or password.</div>
+      <div class="form-group">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">Log In</button>
+      <button type="button" class="btn-secondary" id="cancelLoginBtn" style="width: 100%;">Return to Public Blog</button>
+    </form>
+  </div>
+
+  <!-- ================= 3. BUSINESS MANAGER (TASK CREATOR) ================= -->
+  <div class="container hidden" id="appView">
+    <header class="admin-header">
+      <div class="admin-brand-group">
+        <svg viewBox="48 12 264 282" width="110" height="118" role="img" aria-label="Ash Tree Ventures">
+          <use href="#ashtree-logo-graphic" />
+        </svg>
+        <div class="admin-brand-divider"></div>
+        <h1>Ashtree Ventures Media</h1>
+      </div>
+      <div class="header-right">
+        <span id="activeDeptLabel" style="color: var(--text-muted); font-weight: 600;"></span>
+        <button type="button" class="btn-secondary" id="viewBlogBtn">View Public Blog</button>
+        <button type="button" class="btn-logout" id="logoutBtn">Log Out</button>
+      </div>
+    </header>
+
+    <!-- Dashboard Overview -->
+    <section class="dashboard" aria-label="Task Overview Dashboard">
+      <div class="stat-card">
+        <span class="label">Total Tasks</span>
+        <span class="value" id="statTotal">0</span>
+      </div>
+      <div class="stat-card completed">
+        <span class="label">Completed</span>
+        <span class="value" id="statCompleted">0</span>
+      </div>
+      <div class="stat-card overdue">
+        <span class="label">Overdue</span>
+        <span class="value" id="statOverdue">0</span>
+      </div>
+      <div class="stat-card high-prio">
+        <span class="label">High Priority</span>
+        <span class="value" id="statHigh">0</span>
+      </div>
+    </section>
+
+    <!-- Business Tabs -->
+    <nav class="tabs-bar" id="tabsBar" aria-label="Businesses"></nav>
+
+    <!-- Add Task Form (Creates both Task & Blog Post) -->
+    <form class="task-form" id="addTaskForm">
+      <div class="form-group">
+        <label for="taskTitle">Task / Blog Headline</label>
+        <input type="text" id="taskTitle" placeholder="e.g., Launching Q4 Product Line" required />
+      </div>
+      <div class="form-group">
+        <label for="taskDueDate">Target / Due Date</label>
+        <input type="date" id="taskDueDate" required />
+      </div>
+      <div class="form-group">
+        <label for="taskPriority">Priority</label>
+        <select id="taskPriority">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">+ Add Task &amp; Publish</button>
+      <div class="form-group full-span">
+        <label for="taskDescription">Blog Article Content / Details (Visible to Consumers)</label>
+        <textarea id="taskDescription" placeholder="Write the full blog story or announcement details for readers..."></textarea>
+      </div>
+    </form>
+
+    <!-- Tasks Display -->
+    <main class="tasks-grid" id="tasksGrid"></main>
+  </div>
+
+  <script>
+    const VALID_USER = "Manoj Sreekanta Kurukkal";
+    const VALID_PASS = "Thunderbolt";
+    const AUTH_KEY = "business_manager_auth_v1";
+    const STORAGE_KEY = "business_manager_v1";
+
+    // Views & Controls
+    const blogView = document.getElementById("blogView");
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const adminDotBtn = document.getElementById("adminDotBtn");
+    const blogSortSelect = document.getElementById("blogSortSelect");
+
+    // Current mode: "blog" | "admin"
+    let currentMode = "blog";
+    let selectedBlogFilter = "ALL";
+    let selectedBlogSort = "newest";
+    let activePostId = null;
+
+    // Default state starts with no pre-created tabs
+    const defaultState = {
+      activeDeptId: null,
+      departments: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.departments)) {
+          return structuredClone(defaultState);
+        }
+        return parsed;
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    /* ================= GREEN DOT PORTAL NAVIGATION ================= */
+    adminDotBtn.addEventListener("click", () => {
+      enterAdminPortal();
+    });
+
+    function enterAdminPortal() {
+      currentMode = "admin";
+      updateScreenVisibility();
+    }
+
+    function enterBlogPortal() {
+      currentMode = "blog";
+      activePostId = null;
+      updateScreenVisibility();
+    }
+
+    function updateScreenVisibility() {
+      blogView.classList.add("hidden");
+      loginView.classList.add("hidden");
+      appView.classList.add("hidden");
+
+      if (currentMode === "blog") {
+        adminDotBtn.classList.remove("hidden");
+        blogView.classList.remove("hidden");
+        renderBlog();
+        return;
+      }
+
+      // Hide green dot while inside login or admin dashboard
+      adminDotBtn.classList.add("hidden");
+
+      const isAuthed = sessionStorage.getItem(AUTH_KEY) === "true";
+      if (isAuthed) {
+        appView.classList.remove("hidden");
+        renderAdmin();
+      } else {
+        loginView.classList.remove("hidden");
+      }
+    }
+
+    /* ================= LOGIN & NAVIGATION HANDLERS ================= */
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("loginUsername").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+
+      if (user === VALID_USER && pass === VALID_PASS) {
+        sessionStorage.setItem(AUTH_KEY, "true");
+        loginError.classList.add("hidden");
+        loginForm.reset();
+        updateScreenVisibility();
+      } else {
+        loginError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      enterBlogPortal();
+    });
+
+    document.getElementById("cancelLoginBtn").addEventListener("click", () => {
+      loginError.classList.add("hidden");
+      loginForm.reset();
+      enterBlogPortal();
+    });
+
+    document.getElementById("viewBlogBtn").addEventListener("click", () => {
+      enterBlogPortal();
+    });
+
+    document.getElementById("backToBlogBtn").addEventListener("click", () => {
+      activePostId = null;
+      renderBlog();
+    });
+
+    blogSortSelect.addEventListener("change", (e) => {
+      selectedBlogSort = e.target.value;
+      renderBlog();
+    });
+
+    /* ================= CONSUMER BLOG RENDERING ================= */
+    function getAllPostsWithBusinessFlags() {
+      const posts = [];
+      state.departments.forEach((businessTab) => {
+        businessTab.tasks.forEach((task) => {
+          posts.push({
+            ...task,
+            businessId: businessTab.id,
+            businessFlag: businessTab.name
+          });
+        });
+      });
+      return posts;
+    }
+
+    function sortBlogPosts(posts) {
+      const sorted = [...posts];
+      sorted.sort((a, b) => {
+        const timeA = Number(a.id.split("-")[1]) || 0;
+        const timeB = Number(b.id.split("-")[1]) || 0;
+
+        if (selectedBlogSort === "oldest") {
+          return timeA - timeB;
+        }
+        if (selectedBlogSort === "business-asc") {
+          const cmp = a.businessFlag.localeCompare(b.businessFlag, undefined, { sensitivity: "base" });
+          return cmp !== 0 ? cmp : timeB - timeA;
+        }
+        if (selectedBlogSort === "business-desc") {
+          const cmp = b.businessFlag.localeCompare(a.businessFlag, undefined, { sensitivity: "base" });
+          return cmp !== 0 ? cmp : timeB - timeA;
+        }
+        return timeB - timeA;
+      });
+      return sorted;
+    }
+
+    function renderBlog() {
+      const feedSection = document.getElementById("blogFeedSection");
+      const readerSection = document.getElementById("blogReaderSection");
+      const allPosts = getAllPostsWithBusinessFlags();
+
+      if (activePostId) {
+        const post = allPosts.find((p) => p.id === activePostId);
+        if (!post) {
+          activePostId = null;
+          renderBlog();
+          return;
+        }
+
+        feedSection.classList.add("hidden");
+        readerSection.classList.remove("hidden");
+
+        const publishedDate = post.publishedAt || post.dueDate || "Recent";
+        document.getElementById("readerMeta").innerHTML = `
+          <span class="business-flag">${escapeHtml(post.businessFlag)}</span>
+          <span>&bull;</span>
+          <span>Published: ${escapeHtml(publishedDate)}</span>
+          <span>&bull;</span>
+          <span>Target Date: ${escapeHtml(post.dueDate)}</span>
+          <span class="badge ${post.completed ? "badge-Status-Done" : "badge-Status-Active"}">
+            ${post.completed ? "Completed" : "In Progress"}
+          </span>
+        `;
+
+        document.getElementById("readerTitle").textContent = post.title;
+        document.getElementById("readerBody").textContent =
+          post.description && post.description.trim()
+            ? post.description
+            : `Our ${post.businessFlag} team is actively working on "${post.title}" with a target completion date of ${post.dueDate}. Stay tuned for further progress updates.`;
+
+        const milestonesBox = document.getElementById("readerMilestones");
+        const milestonesList = document.getElementById("readerMilestonesList");
+        milestonesList.innerHTML = "";
+
+        if (post.subtasks && post.subtasks.length > 0) {
+          milestonesBox.classList.remove("hidden");
+          post.subtasks.forEach((sub) => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+              <span>${sub.completed ? "✅" : "⏳"}</span>
+              <span style="${sub.completed ? "text-decoration: line-through; color: var(--text-muted);" : ""}">
+                ${escapeHtml(sub.title)}
+              </span>
+            `;
+            milestonesList.appendChild(li);
+          });
+        } else {
+          milestonesBox.classList.add("hidden");
+        }
+        return;
+      }
+
+      // Show headlines feed
+      readerSection.classList.add("hidden");
+      feedSection.classList.remove("hidden");
+
+      const controlsBar = document.getElementById("blogControlsBar");
+      const filterBar = document.getElementById("blogFilterBar");
+      filterBar.innerHTML = "";
+
+      if (state.departments.length > 0) {
+        controlsBar.classList.remove("hidden");
+
+        const allBtn = document.createElement("button");
+        allBtn.className = `blog-filter-btn ${selectedBlogFilter === "ALL" ? "active" : ""}`;
+        allBtn.textContent = `All Businesses (${allPosts.length})`;
+        allBtn.onclick = () => {
+          selectedBlogFilter = "ALL";
+          renderBlog();
+        };
+        filterBar.appendChild(allBtn);
+
+        state.departments.forEach((biz) => {
+          const btn = document.createElement("button");
+          btn.className = `blog-filter-btn ${selectedBlogFilter === biz.id ? "active" : ""}`;
+          btn.textContent = `${biz.name} (${biz.tasks.length})`;
+          btn.onclick = () => {
+            selectedBlogFilter = biz.id;
+            renderBlog();
+          };
+          filterBar.appendChild(btn);
+        });
+      } else {
+        controlsBar.classList.add("hidden");
+      }
+
+      const blogList = document.getElementById("blogList");
+      blogList.innerHTML = "";
+
+      const filteredPosts =
+        selectedBlogFilter === "ALL"
+          ? allPosts
+          : allPosts.filter((p) => p.businessId === selectedBlogFilter);
+
+      const sortedPosts = sortBlogPosts(filteredPosts);
+
+      if (sortedPosts.length === 0) {
+        blogList.innerHTML = `<div class="empty-state">No blog posts published yet. Check back soon for updates!</div>`;
+        return;
+      }
+
+      sortedPosts.forEach((post) => {
+        const card = document.createElement("article");
+        card.className = "blog-card";
+        card.onclick = () => {
+          activePostId = post.id;
+          renderBlog();
+        };
+
+        const top = document.createElement("div");
+
+        const flag = document.createElement("span");
+        flag.className = "business-flag";
+        flag.textContent = post.businessFlag;
+
+        const headline = document.createElement("h2");
+        headline.className = "blog-card-headline";
+        headline.textContent = post.title;
+
+        top.append(flag, headline);
+
+        const footer = document.createElement("div");
+        footer.className = "blog-card-footer";
+        const dateText = document.createElement("span");
+        dateText.textContent = post.publishedAt || post.dueDate;
+
+        const readMore = document.createElement("span");
+        readMore.className = "read-more-link";
+        readMore.innerHTML = "Read Post &rarr;";
+
+        footer.append(dateText, readMore);
+        card.append(top, footer);
+        blogList.appendChild(card);
+      });
+    }
+
+    /* ================= ADMIN / BUSINESS MANAGER RENDERING ================= */
+    function getActiveDepartment() {
+      if (!state.departments.length) return null;
+      return (
+        state.departments.find((d) => d.id === state.activeDeptId) ||
+        state.departments[0]
+      );
+    }
+
+    function isOverdue(task) {
+      if (task.completed || !task.dueDate) return false;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const [y, m, d] = task.dueDate.split("-").map(Number);
+      const due = new Date(y, m - 1, d);
+      return due < today;
+    }
+
+    function renderDashboard() {
+      let total = 0;
+      let completed = 0;
+      let overdue = 0;
+      let high = 0;
+
+      state.departments.forEach((dept) => {
+        dept.tasks.forEach((task) => {
+          total++;
+          if (task.completed) completed++;
+          if (isOverdue(task)) overdue++;
+          if (task.priority === "High" && !task.completed) high++;
+        });
+      });
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statCompleted").textContent = completed;
+      document.getElementById("statOverdue").textContent = overdue;
+      document.getElementById("statHigh").textContent = high;
+    }
+
+    function renderTabs() {
+      const tabsBar = document.getElementById("tabsBar");
+      tabsBar.innerHTML = "";
+      const activeDept = getActiveDepartment();
+      state.activeDeptId = activeDept ? activeDept.id : null;
+
+      document.getElementById("activeDeptLabel").textContent = activeDept
+        ? `Business: ${activeDept.name}`
+        : "No Business Selected";
+
+      state.departments.forEach((dept) => {
+        const tab = document.createElement("div");
+        tab.className = `tab ${activeDept && dept.id === activeDept.id ? "active" : ""}`;
+        tab.onclick = () => {
+          state.activeDeptId = dept.id;
+          saveState();
+          renderAdmin();
+        };
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = `${dept.name} (${dept.tasks.length})`;
+        tab.appendChild(nameSpan);
+
+        const actions = document.createElement("span");
+        actions.className = "tab-actions";
+
+        const renameBtn = document.createElement("button");
+        renameBtn.className = "tab-icon-btn";
+        renameBtn.title = "Rename Business";
+        renameBtn.textContent = "✎";
+        renameBtn.onclick = (e) => {
+          e.stopPropagation();
+          const newName = prompt("Rename business:", dept.name);
+          if (newName && newName.trim()) {
+            dept.name = newName.trim();
+            saveState();
+            renderAdmin();
+          }
+        };
+        actions.appendChild(renameBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "tab-icon-btn";
+        delBtn.title = "Delete Business";
+        delBtn.textContent = "✕";
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (confirm(`Delete "${dept.name}" and all its tasks/blog posts?`)) {
+            state.departments = state.departments.filter((d) => d.id !== dept.id);
+            if (state.activeDeptId === dept.id) {
+              state.activeDeptId = state.departments.length
+                ? state.departments[0].id
+                : null;
+            }
+            if (selectedBlogFilter === dept.id) {
+              selectedBlogFilter = "ALL";
+            }
+            saveState();
+            renderAdmin();
+          }
+        };
+        actions.appendChild(delBtn);
+
+        tab.appendChild(actions);
+        tabsBar.appendChild(tab);
+      });
+
+      const addTabBtn = document.createElement("button");
+      addTabBtn.className = "btn-add-tab";
+      addTabBtn.textContent = "+ Business";
+      addTabBtn.onclick = () => {
+        const name = prompt("Enter business name:");
+        if (name && name.trim()) {
+          const newDept = {
+            id: "biz-" + Date.now(),
+            name: name.trim(),
+            tasks: []
+          };
+          state.departments.push(newDept);
+          state.activeDeptId = newDept.id;
+          saveState();
+          renderAdmin();
+        }
+      };
+      tabsBar.appendChild(addTabBtn);
+    }
+
+    function renderTasks() {
+      const grid = document.getElementById("tasksGrid");
+      const form = document.getElementById("addTaskForm");
+      grid.innerHTML = "";
+      const activeDept = getActiveDepartment();
+
+      if (!activeDept) {
+        form.classList.add("disabled");
+        grid.innerHTML = `<div class="empty-state">No businesses created yet. Click <strong>+ Business</strong> above to create your first tab.</div>`;
+        return;
+      }
+
+      form.classList.remove("disabled");
+
+      if (activeDept.tasks.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No tasks in <strong>${escapeHtml(activeDept.name)}</strong> yet. Add one above to publish it as a blog post flagged under <strong>${escapeHtml(activeDept.name)}</strong>.</div>`;
+        return;
+      }
+
+      activeDept.tasks.forEach((task) => {
+        const overdue = isOverdue(task);
+        const card = document.createElement("article");
+        card.className = `task-card ${task.completed ? "is-completed" : ""} ${overdue ? "is-overdue" : ""}`;
+
+        const header = document.createElement("div");
+        header.className = "task-header";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "task-title-row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.onchange = () => {
+          task.completed = checkbox.checked;
+          saveState();
+          renderAdmin();
+        };
+
+        const title = document.createElement("span");
+        title.className = "task-title";
+        title.textContent = task.title;
+
+        titleRow.append(checkbox, title);
+
+        const delTaskBtn = document.createElement("button");
+        delTaskBtn.className = "btn-delete-task";
+        delTaskBtn.title = "Delete Task & Blog Post";
+        delTaskBtn.textContent = "🗑";
+        delTaskBtn.onclick = () => {
+          activeDept.tasks = activeDept.tasks.filter((t) => t.id !== task.id);
+          saveState();
+          renderAdmin();
+        };
+
+        header.append(titleRow, delTaskBtn);
+        card.appendChild(header);
+
+        if (task.description && task.description.trim()) {
+          const descP = document.createElement("p");
+          descP.className = "task-desc-preview";
+          descP.textContent = task.description;
+          card.appendChild(descP);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "task-meta";
+
+        const prioBadge = document.createElement("span");
+        prioBadge.className = `badge badge-${task.priority}`;
+        prioBadge.textContent = `${task.priority} Priority`;
+
+        const dueSpan = document.createElement("span");
+        dueSpan.className = `due-date ${overdue ? "overdue-text" : ""}`;
+        dueSpan.textContent = overdue
+          ? `Overdue: ${task.dueDate}`
+          : `Due: ${task.dueDate}`;
+
+        meta.append(prioBadge, dueSpan);
+
+        const subSection = document.createElement("div");
+        subSection.className = "subtasks-section";
+
+        const subList = document.createElement("ul");
+        subList.className = "subtask-list";
+
+        task.subtasks.forEach((sub) => {
+          const li = document.createElement("li");
+          li.className = `subtask-item ${sub.completed ? "done" : ""}`;
+
+          const label = document.createElement("label");
+          const subCheck = document.createElement("input");
+          subCheck.type = "checkbox";
+          subCheck.checked = sub.completed;
+          subCheck.onchange = () => {
+            sub.completed = subCheck.checked;
+            saveState();
+            renderAdmin();
+          };
+
+          const subText = document.createElement("span");
+          subText.textContent = sub.title;
+          label.append(subCheck, subText);
+
+          const subDel = document.createElement("button");
+          subDel.className = "subtask-del";
+          subDel.textContent = "✕";
+          subDel.title = "Remove Subtask";
+          subDel.onclick = () => {
+            task.subtasks = task.subtasks.filter((s) => s.id !== sub.id);
+            saveState();
+            renderAdmin();
+          };
+
+          li.append(label, subDel);
+          subList.appendChild(li);
+        });
+
+        const subForm = document.createElement("form");
+        subForm.className = "subtask-form";
+        subForm.onsubmit = (e) => {
+          e.preventDefault();
+          const input = subForm.querySelector("input");
+          if (input.value.trim()) {
+            task.subtasks.push({
+              id: "st-" + Date.now(),
+              title: input.value.trim(),
+              completed: false
+            });
+            saveState();
+            renderAdmin();
+          }
+        };
+
+        const subInput = document.createElement("input");
+        subInput.type = "text";
+        subInput.placeholder = "Add a subtask / milestone...";
+
+        const subAddBtn = document.createElement("button");
+        subAddBtn.type = "submit";
+        subAddBtn.textContent = "Add";
+
+        subForm.append(subInput, subAddBtn);
+        subSection.append(subList, subForm);
+
+        card.append(meta, subSection);
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    document.getElementById("addTaskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const activeDept = getActiveDepartment();
+      if (!activeDept) return;
+
+      const titleInput = document.getElementById("taskTitle");
+      const dueDateInput = document.getElementById("taskDueDate");
+      const priorityInput = document.getElementById("taskPriority");
+      const descInput = document.getElementById("taskDescription");
+
+      const todayStr = new Date().toISOString().split("T")[0];
+
+      activeDept.tasks.unshift({
+        id: "t-" + Date.now(),
+        title: titleInput.value.trim(),
+        description: descInput.value.trim(),
+        publishedAt: todayStr,
+        dueDate: dueDateInput.value,
+        priority: priorityInput.value,
+        completed: false,
+        subtasks: []
+      });
+
+      titleInput.value = "";
+      descInput.value = "";
+      saveState();
+      renderAdmin();
+    });
+
+    function renderAdmin() {
+      renderDashboard();
+      renderTabs();
+      renderTasks();
+    }
+
+    document.getElementById("taskDueDate").valueAsDate = new Date();
+    updateScreenVisibility();
+  </script>
+</body>
+</html>
